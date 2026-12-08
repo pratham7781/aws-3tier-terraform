@@ -1,0 +1,16 @@
+# Terraform working files
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+tfplan
+
+# Your personal values (commit only the .example file)
+terraform.tfvars
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

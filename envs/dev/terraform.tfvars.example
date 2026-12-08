@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is git-ignored so your details are not pushed to GitHub.
+
+alert_email = "your-email@example.com"
+
+# Turn on briefly to demo database failover (doubles the DB cost):
+# db_multi_az = true
