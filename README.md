@@ -59,14 +59,35 @@ terraform init && terraform plan && terraform apply
 
 ## Testing & Evidence
 
-| Test | Result |
-|------|--------|
-| Load balancing across AZs | _screenshot_ |
-| Self-healing (terminated instance replaced) | _screenshot_ |
-| Auto scaling under CPU load | _screenshot_ |
-| App server -> RDS connectivity via SSM | _screenshot_ |
-| CloudWatch alarm email received | _screenshot_ |
-| CI pipeline passing | _screenshot_ |
+
+ 
+### VPC network layout (2 AZs, public / app / DB subnets)
+![VPC resource map](docs/vpc-resource-map.png)
+ 
+### Load balancing across Availability Zones
+Refreshing the page shows different instances in different AZs.
+ 
+![Load balancing 1](docs/load-balancing-1.png)
+![Load balancing 2](docs/load-balancing-2.png)
+ 
+### Healthy targets behind the ALB
+![Target group healthy](docs/target-group-healthy.png)
+ 
+### App tier to database connectivity (via SSM, no SSH)
+![DB connection](docs/db-connection.png)
+ 
+### Self-healing: terminated instance automatically replaced
+![Self-healing](docs/self-healing.png)
+ 
+### Auto scaling under CPU load
+![Auto scaling](docs/auto-scaling.png)
+ 
+### CloudWatch alarms and email alerts
+![CloudWatch alarms](docs/cloudwatch-alarms.png)
+
+ 
+### CI pipeline (fmt, validate, TFLint, Checkov)
+![CI pipeline](docs/ci-pipeline.png)
 
 ## Cost
 
@@ -79,4 +100,4 @@ Roughly a few US dollars per day while running (NAT Gateway, ALB, 2x t3.micro, d
 - GitHub Actions OIDC role to run `terraform plan` / `apply` from CI
 - WAF in front of the ALB
 
-# The 3 tier web architecture 
+
