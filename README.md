@@ -78,3 +78,5 @@ Roughly a few US dollars per day while running (NAT Gateway, ALB, 2x t3.micro, d
 - One NAT Gateway per AZ and RDS Multi-AZ for full production HA
 - GitHub Actions OIDC role to run `terraform plan` / `apply` from CI
 - WAF in front of the ALB
+
+# The 3 tier web architecture 
